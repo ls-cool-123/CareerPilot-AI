@@ -1,0 +1,22 @@
+# ===== Docker =====
+postgres-data/
+
+# ===== 环境变量（勿提交真实密钥） =====
+.env
+*.env
+!.env.example
+
+# ===== Claude Code =====
+.claude/
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== 操作系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini

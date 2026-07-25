@@ -1,0 +1,100 @@
+# ===== CareerPilot AI Docker Compose =====
+# 启动: docker-compose up -d
+# 停止: docker-compose down
+# 查看日志: docker-compose logs -f
+
+version: '3.8'
+
+services:
+  # ========== 后端 ==========
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: careerpilot-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      # 容器内部 DNS 地址
+      - REDIS_URL=redis://redis:6379/0
+      - DB_HOST=postgres
+      - DB_PORT=5432
+    env_file:
+      # 敏感信息（LLM_API_KEY、GITHUB_TOKEN 等）仍从 .env 读取
+      - ./backend/.env
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - careerpilot-network
+
+  # ========== 前端（Nginx 静态服务 + API 反向代理）==========
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: careerpilot-frontend
+    ports:
+      # 生产环境建议改为 80:80 或前面再加一层 nginx/caddy
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - careerpilot-network
+
+  # ========== Redis ==========
+  redis:
+    image: redis:7-alpine
+    container_name: careerpilot-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      # 持久化 Redis 数据到宿主机
+      - redis-data:/data
+    # AOF 持久化，重启不丢数据
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - careerpilot-network
+
+  # ========== PostgreSQL ==========
+  postgres:
+    image: postgres:16-alpine
+    container_name: careerpilot-postgres
+    environment:
+      - POSTGRES_USER=careerpilot
+      - POSTGRES_PASSWORD=careerpilot
+      - POSTGRES_DB=careerpilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U careerpilot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - careerpilot-network
+
+# ========== 数据卷 ==========
+volumes:
+  redis-data:
+  postgres-data:
+
+# ========== 网络 ==========
+networks:
+  careerpilot-network:
+    driver: bridge
