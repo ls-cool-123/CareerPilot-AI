@@ -1,0 +1,42 @@
+[
+  {
+    "name": "高匹配-Python后端",
+    "resume_text": "张伟，本科学历，计算机科学与技术专业，3年后端开发经验。\n\n技能：Python、Django、FastAPI、MySQL、PostgreSQL、Docker、Git、Linux、Redis。\n\n项目经验：\n1. 电商平台后端（2023-2024）：使用 FastAPI + PostgreSQL 构建 RESTful API，集成 Redis 缓存，QPS 从 200 提升到 800\n2. 内部CMS系统（2022-2023）：Django + MySQL，负责用户权限管理和内容发布模块\n\n自我评价：热爱技术，善于解决复杂问题，有良好的代码规范意识",
+    "jd_text": "【岗位】Python高级后端工程师\n【要求】\n- 3年以上Python后端开发经验\n- 精通 FastAPI 或 Django 框架\n- 熟悉 PostgreSQL/MySQL 数据库设计与优化\n- 熟练使用 Redis 缓存方案\n- 掌握 Docker 容器化部署\n- 具备高并发系统设计经验优先\n- 本科及以上学历，计算机相关专业",
+    "expected_key_skills": ["Python", "FastAPI", "Django", "PostgreSQL", "MySQL", "Redis", "Docker"],
+    "expected_score_range": [75, 95],
+    "expected_recommendation_contains": ["推荐", "投递"]
+  },
+  {
+    "name": "中匹配-缺少Redis经验",
+    "resume_text": "李明，大专学历，软件技术专业，2年Python开发经验。\n\n技能：Python、Flask、MySQL、MongoDB、Git、HTML/CSS/JavaScript。\n\n项目经验：\n1. 博客系统（2024）：Flask + MySQL 实现文章管理、评论、标签功能\n2. 爬虫工具（2023）：Scrapy + MongoDB 抓取竞品数据\n\n自我评价：学习能力强，喜欢钻研新技术",
+    "jd_text": "【岗位】Python后端开发工程师\n【要求】\n- 2年以上Python开发经验\n- 熟练使用 Flask 或 Django 框架\n- 熟悉 MySQL 或 PostgreSQL 数据库\n- 掌握 Redis 缓存和消息队列\n- 了解 Docker 基础使用\n- 良好的团队协作和沟通能力",
+    "expected_key_skills": ["Python", "Flask", "MySQL", "Redis", "Docker"],
+    "expected_score_range": [50, 74],
+    "expected_recommendation_contains": ["补充", "尝试"]
+  },
+  {
+    "name": "低匹配-跨领域转行",
+    "resume_text": "王芳，硕士学历，市场营销专业，5年市场工作经验。\n\n技能：Excel、SQL（基础查询）、Tableau、Python（自学6个月，做过简单数据分析）。\n\n项目经验：\n1. 用户画像分析：用SQL提取用户行为数据，Tableau可视化，输出运营策略报告\n2. A/B测试：设计并执行3轮Landing Page A/B测试，转化率提升15%\n\n自我评价：正在系统学习Python和数据科学，希望转型技术岗位",
+    "jd_text": "【岗位】Python后端工程师\n【要求】\n- 2年以上Python后端开发经验，独立完成过至少1个完整项目\n- 精通 FastAPI/Django/Flask 至少一种框架\n- 熟练使用 PostgreSQL 或 MySQL，有数据库设计经验\n- 熟悉 RESTful API 设计规范\n- 掌握 Git 版本控制\n- 了解 CI/CD、Docker 部署",
+    "expected_key_skills": ["Python", "Django", "FastAPI", "Flask", "PostgreSQL", "MySQL", "Docker", "Git"],
+    "expected_score_range": [0, 45],
+    "expected_recommendation_contains": ["不推荐", "建议"]
+  },
+  {
+    "name": "高匹配-全栈偏后端",
+    "resume_text": "陈强，硕士学历，软件工程专业，4年全栈开发经验（后端为主）。\n\n技能：Python、Java、FastAPI、Spring Boot、PostgreSQL、MongoDB、Redis、RabbitMQ、Docker、K8s、AWS、GCP。\n\n项目经验：\n1. 微服务架构电商平台：10+微服务，Spring Boot + FastAPI 混排，Redis Cluster 缓存，日均 500 万请求\n2. 实时数据处理管道：Python + Kafka + Flink，处理 IoT 设备数据流\n3. DevOps 实践：Docker 多阶段构建，K8s 部署，CI/CD（GitHub Actions）\n\n自我评价：从0到1架构经验丰富，关注系统可扩展性和稳定性",
+    "jd_text": "【岗位】资深Python后端工程师（架构方向）\n【要求】\n- 5年以上后端开发经验，至少2年Python主力语言\n- 精通微服务架构设计，有10+服务实践经验\n- 熟练使用 FastAPI/Django + PostgreSQL + Redis 技术栈\n- 掌握 Docker + K8s 容器编排\n- 有高并发系统设计经验（日均100万+请求）\n- 了解消息队列（Kafka/RabbitMQ）\n- 强烈的工程质量意识和性能优化能力",
+    "expected_key_skills": ["Python", "FastAPI", "Django", "PostgreSQL", "Redis", "Docker", "K8s", "微服务", "Kafka", "RabbitMQ"],
+    "expected_score_range": [80, 100],
+    "expected_recommendation_contains": ["强烈推荐", "推荐"]
+  },
+  {
+    "name": "中高匹配-缺Docker和K8s",
+    "resume_text": "赵雪，本科学历，计算机科学与技术，2.5年Python后端经验。\n\n技能：Python、Django、MySQL、Redis、Git、Celery、Nginx。\n\n项目经验：\n1. 在线教育平台：Django REST Framework + MySQL + Redis 实现课程管理、直播排课、支付回调，服务 5 万+用户\n2. 定时任务系统：Celery + Redis 实现异步邮件通知和数据报表生成\n\n自我评价：代码风格整洁，注重可测试性，有 Code Review 习惯",
+    "jd_text": "【岗位】Python后端开发工程师\n【要求】\n- 2-3年Python开发经验\n- 精通 Django REST Framework\n- 熟悉 MySQL 和 Redis\n- 掌握 Docker 容器化，有 K8s 部署经验优先\n- 有 Celery 异步任务实际项目经验\n- 良好的代码规范，有 TDD 意识",
+    "expected_key_skills": ["Python", "Django", "MySQL", "Redis", "Celery", "Docker", "K8s"],
+    "expected_score_range": [65, 80],
+    "expected_recommendation_contains": ["推荐", "尝试"]
+  }
+]

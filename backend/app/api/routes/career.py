@@ -63,6 +63,12 @@ async def analyze_career(
 
     async def event_generator():
         """异步生成器 —— 逐条产出 SSE 事件"""
+        # 空输入检查 —— 避免无意义调用
+        if not any([(resume_text or "").strip(), (jd_text or "").strip(), (github_url or "").strip()]):
+            msg = {"type": "error", "message": "请至少提供简历、JD 或 GitHub URL 中的一项"}
+            yield f"data: {json.dumps(msg, ensure_ascii=False)}\n\n"
+            return
+
         graph = get_coordinator_graph()
 
         try:
@@ -139,7 +145,11 @@ async def analyze_sync(
     final_resume_text = pdf_text or resume_text
 
     # 空输入检查 —— 避免无意义调用
-    has_any_input = any([final_resume_text, jd_text, github_url])
+    has_any_input = any([
+        (final_resume_text or "").strip(),
+        (jd_text or "").strip(),
+        (github_url or "").strip(),
+    ])
     if not has_any_input:
         return CareerResponse(
             success=False,
